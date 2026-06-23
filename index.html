@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจองพื้นที่กิจกรรม - มรภ.บุรีรัมย์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+    <style>body { font-family: 'Sarabun', sans-serif; } .ts-wrapper .ts-control { border-radius: 0.5rem; padding: 0.625rem; background-color: #f9fafb; }</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-purple-800 text-white shadow-md border-b-4 border-yellow-400 py-3">
+        <div class="container mx-auto px-4 flex items-center space-x-4">
+            <img src="LOGO-bru-227x300.png" alt="ตรามรภ.บุรีรัมย์" class="h-16 w-auto" onerror="this.style.display='none'">
+            <div>
+                <h1 class="text-lg font-bold">ระบบจัดสรรและจองพื้นที่กิจกรรม</h1>
+                <p class="text-xs text-white text-opacity-80">มหาวิทยาลัยราชภัฏบุรีรัมย์ (ออนไลน์ผ่าน Google Sheets)</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl border-t-4 border-purple-700 shadow-md">
+                <h2 class="text-xl font-bold text-purple-900 mb-4">📝 ยื่นคำขอจองพื้นที่</h2>
+                <form id="bookingForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">เลือกพื้นที่/อาคาร</label>
+                        <select id="locationSelect" required>
+                            <option value="">พิมพ์ชื่อสถานที่เพื่อค้นหา...</option>
+                            <option value="BRU main Stadium">BRU main Stadium</option>
+                            <option value="BRU DOME">BRU DOME</option>
+                            <option value="หอประชุมวิชชาอัตศาสตร์">หอประชุมวิชชาอัตศาสตร์</option>
+                            <option value="ห้องประชุมช่ออินทนิล">ห้องประชุมช่ออินทนิล</option>
+                            <option value="ลานหน้าอาคารราชภัฏคอมเพล็กซ์ (RAJABHA COMPLEX)">ลานหน้าอาคารราชภัฏคอมเพล็กซ์ (RAJABHA COMPLEX)</option>
+                            <option value="ลานหน้าอาคาร 15 ชั้น">ลานหน้าอาคาร 15 ชั้น</option>
+                            <option value="ลานหน้าอาคารวิทยบริการ (ห้องสมุด)">ลานหน้าอาคารวิทยบริการ (ห้องสมุด)</option>
+                            <option value="สวนหย่อมและลานกิจกรรมกลางมหาวิทยาลัย">สวนหย่อมและลานกิจกรรมกลางมหาวิทยาลัย</option>
+                            <option value="เวทีราชภัฏภิรมย์">เวทีราชภัฏภิรมย์</option>
+                            <option value="ศูนย์วัฒนธรรมอีสานใต้">ศูนย์วัฒนธรรมอีสานใต้</option>
+                            <option value="สวนสาธารณะคณะพยาบาล">สวนสาธารณะคณะพยาบาล</option>
+                            <option value="สนามฟุตบอล">สนามฟุตบอล</option>
+                            <option value="สนามตะกร้อ">สนามตะกร้อ</option>
+                            <option value="สนามบาสเกตบอล">สนามบาสเกตบอล</option>
+                            <option value="สนามเทนนิส">สนามเทนนิส</option>
+                            <option value="สโมสรคณะวิทย์">สโมสรคณะวิทย์</option>
+                            <option value="หอประชุมราชพฤกษ์">หอประชุมราชพฤกษ์</option>
+                            <option value="ห้องประชุมศิวาลัย">ห้องประชุมศิวาลัย</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">วันที่ทำกิจกรรม</label>
+                        <input type="date" id="date" class="w-full border border-gray-300 p-2.5 rounded-lg bg-gray-50" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">เวลาเริ่ม</label>
+                            <input type="time" id="startTime" class="w-full border border-gray-300 p-2.5 rounded-lg bg-gray-50" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">เวลาสิ้นสุด</label>
+                            <input type="time" id="endTime" class="w-full border border-gray-300 p-2.5 rounded-lg bg-gray-50" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">วัตถุประสงค์</label>
+                        <input type="text" id="purpose" placeholder="เช่น ซ้อมลีด" class="w-full border border-gray-300 p-2.5 rounded-lg bg-gray-50" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อผู้จอง</label>
+                        <input type="text" id="applicant" placeholder="ชื่อ หรือ คณะ" class="w-full border border-gray-300 p-2.5 rounded-lg bg-gray-50" required>
+                    </div>
+                    <div id="statusAlert" class="hidden p-3 rounded-lg text-sm font-medium shadow-sm"></div>
+                    <button type="submit" id="submitBtn" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-4 rounded-lg shadow-md transition">ส่งคำขอจองพื้นที่</button>
+                </form>
+            </div>
+
+            <div class="md:col-span-2 space-y-6">
+                <div class="bg-white p-6 rounded-xl border-t-4 border-green-500 shadow-md">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-bold text-green-800">📅 ปฏิทินใช้งานพื้นที่ (ได้รับอนุมัติแล้ว)</h2>
+                    </div>
+                    <div class="overflow-x-auto rounded-lg border border-gray-200">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-green-100 uppercase bg-green-800">
+                                <tr>
+                                    <th class="px-4 py-3">สถานที่</th>
+                                    <th class="px-4 py-3">วันที่</th>
+                                    <th class="px-4 py-3">ช่วงเวลา</th>
+                                    <th class="px-4 py-3">กิจกรรม</th>
+                                </tr>
+                            </thead>
+                            <tbody id="currentBookingsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border-t-4 border-slate-600 shadow-md">
+                    <h2 class="text-lg font-bold text-slate-800 mb-4">🔍 ติดตามสถานะคำขอจองของคุณ</h2>
+                    <div class="overflow-x-auto rounded-lg border border-gray-200">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-slate-700 bg-gray-100 border-b">
+                                <tr>
+                                    <th class="px-4 py-3">สถานที่</th>
+                                    <th class="px-4 py-3">วันที่ / เวลา</th>
+                                    <th class="px-4 py-3">ผู้ขอจอง</th>
+                                    <th class="px-4 py-3 text-center">สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trackingStatusTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBh3txAbH5p8BqCRBogis0HJwBhh3RJ_3qhfRiEMbCbmZxlVGwhiL3_MJyWqe77nUf/exec"; 
+
+        let globalBookings = [];
+        const locationSearchInput = new TomSelect("#locationSelect",{ create: false });
+
+        async function fetchBookings() {
+            try {
+                const response = await fetch(SCRIPT_URL);
+                globalBookings = await response.json();
+                renderTables();
+            } catch (error) {
+                console.error("Error loading data:", error);
+            }
+        }
+
+        function renderTables() {
+            const currentTbody = document.getElementById('currentBookingsTable');
+            currentTbody.innerHTML = '';
+            const approved = globalBookings.filter(b => b.status === "อนุมัติแล้ว");
+            
+            if(approved.length === 0) {
+                currentTbody.innerHTML = `<tr><td colspan="4" class="px-4 py-4 text-center text-gray-400">ไม่มีกิจกรรมตอนนี้</td></tr>`;
+            } else {
+                approved.forEach(b => {
+                    currentTbody.innerHTML += `
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="px-4 py-3 font-medium text-gray-900">${b.location}</td>
+                            <td class="px-4 py-3 text-xs">${b.date}</td>
+                            <td class="px-4 py-3 text-xs bg-green-50 text-green-800 font-bold">${b.start} - ${b.end} น.</td>
+                            <td class="px-4 py-3 text-xs">${b.purpose}</td>
+                        </tr>`;
+                });
+            }
+
+            const trackingTbody = document.getElementById('trackingStatusTable');
+            trackingTbody.innerHTML = '';
+            
+            if(globalBookings.length === 0) {
+                trackingTbody.innerHTML = `<tr><td colspan="4" class="px-4 py-4 text-center text-gray-400">ไม่มีรายการคำขอ</td></tr>`;
+                return;
+            }
+
+            globalBookings.slice().reverse().forEach(b => {
+                let statusStyle = '';
+                if (b.status === "อนุมัติแล้ว") statusStyle = `<span class="px-2 py-1 text-xs font-bold bg-green-100 text-green-700 rounded-full">🎉 อนุมัติ</span>`;
+                else if (b.status === "ปฏิเสธคำขอ") statusStyle = `<span class="px-2 py-1 text-xs font-bold bg-red-100 text-red-700 rounded-full">❌ ปฏิเสธ</span>`;
+                else statusStyle = `<span class="px-2 py-1 text-xs font-bold bg-amber-100 text-amber-700 rounded-full animate-pulse">⏳ รอตรวจ</span>`;
+
+                trackingTbody.innerHTML += `
+                    <tr class="border-b text-xs">
+                        <td class="px-4 py-3 font-medium">${b.location}</td>
+                        <td class="px-4 py-3">${b.date}<br><span class="text-purple-700">${b.start} - ${b.end} น.</span></td>
+                        <td class="px-4 py-3">${b.applicant} <span class="text-gray-400">(${b.purpose})</span></td>
+                        <td class="px-4 py-3 text-center">${statusStyle}</td>
+                    </tr>`;
+            });
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = "กำลังส่งข้อมูลลงระบบ...";
+
+            const newReq = {
+                action: "create",
+                id: Date.now(),
+                location: locationSearchInput.getValue(),
+                date: document.getElementById('date').value,
+                start: document.getElementById('startTime').value,
+                end: document.getElementById('endTime').value,
+                purpose: document.getElementById('purpose').value,
+                applicant: document.getElementById('applicant').value,
+                status: "รออนุมัติ"
+            };
+
+            const isConflict = globalBookings.some(b => b.location === newReq.location && b.date === newReq.date && b.status === "อนุมัติแล้ว" && newReq.start < b.end && newReq.end > b.start);
+
+            if (isConflict) {
+                showAlert("❌ ไม่สามารถจองได้! เนื่องจากเวลานี้ถูกอนุมัติให้คนอื่นไปก่อนหน้าแล้ว", "error");
+                submitBtn.disabled = false;
+                submitBtn.innerText = "ส่งคำขอจองพื้นที่";
+                return;
+            }
+
+            try {
+                await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(newReq) });
+                showAlert("🎉 ส่งคำขอสำเร็จ! ข้อมูลถูกบันทึกใน Google Sheets เรียบร้อย", "success");
+                document.getElementById('bookingForm').reset();
+                locationSearchInput.clear();
+                fetchBookings();
+            } catch (err) {
+                showAlert("เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล", "error");
+            }
+            submitBtn.disabled = false;
+            submitBtn.innerText = "ส่งคำขอจองพื้นที่";
+        });
+
+        function showAlert(msg, type) {
+            const alert = document.getElementById('statusAlert');
+            alert.className = `p-3 rounded-lg text-sm font-medium ${type==='error'?'bg-red-100 text-red-800':'bg-green-100 text-green-800'}`;
+            alert.innerText = msg; alert.classList.remove('hidden');
+        }
+
+        fetchBookings();
+        setInterval(fetchBookings, 15000); 
+    </script>
+</body>
+</html>
